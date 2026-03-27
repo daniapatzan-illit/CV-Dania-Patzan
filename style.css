@@ -1,0 +1,146 @@
+
+/* Importa las fuentes desde Google Fonts:
+   - Lora: fuente serif elegante, usada en títulos
+   - Source Sans 3: fuente sans-serif moderna, usada en el cuerpo del texto */
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+/* Variables globales de color y fondo.
+   Definirlas aquí permite cambiarlas fácilmente en un solo lugar. */
+:root {
+    --accent: #7a1a73;        /* rosa lover: color principal de la marca */
+    --accent-light: #b02d89;  /* rosa lover: usado en textos secundarios con acento */
+    --text-dark: #1c1c1e;     /*  negro: para títulos y texto de alto contraste */
+    --text-mid: #161616bd;         /* negro oscuro: para el cuerpo del texto */
+    --text-light: #666666;       /* negro: para información secundaria como contacto */
+    --bg-body:rgb(228, 221, 255) ;    /* Amarillo suave: fondo de la página */
+    --bg-card: #ffffff;       /* Blanco puro: fondo de la tarjeta del CV */
+    --border: #d0e2e3;        /* celeste palido: color de los separadores */
+}
+
+/* Estilos base del documento:
+   establece la fuente general, fondo de página, márgenes y color de texto */
+body {
+    font-family: 'Source Sans 3', sans-serif;
+    background-color: var(--bg-body);
+    margin: 0;
+    padding: 40px 20px; /* Espacio superior/inferior e izquierda/derecha */
+    color: var(--text-mid);
+}
+
+/* Tarjeta principal del CV:
+   centrada en la página, con sombra suave y una línea azul decorativa arriba */
+.contenedor-cv {
+    background-color: var(--bg-card);
+    width: 80%;
+    max-width: 800px;           /* No crece más de 800px en pantallas grandes */
+    margin: 0 auto;             /* Centra horizontalmente la tarjeta */
+    padding: 50px 55px;         /* Espaciado interno generoso */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); /* Sombra discreta para dar profundidad */
+    border-radius: 4px;         /* Esquinas ligeramente redondeadas */
+    border-top: 5px solid var(--accent); /* Detalle de color en el borde superior */
+}
+
+/* Encabezado del CV:
+   centra el contenido y añade una línea divisoria abajo */
+header {
+    text-align: center;
+    border-bottom: 1px solid var(--border); /* Línea separadora entre header y secciones */
+    padding-bottom: 28px;
+    margin-bottom: 32px;
+}
+
+/* Foto de perfil circular:
+   se recorta en círculo y se centra con borde azul */
+.foto-perfil {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;         /* Hace la imagen circular */
+    object-fit: cover;          /* Recorta la imagen para que llene el círculo sin deformarse */
+    border: 3px solid var(--accent); /* Borde azul alrededor de la foto */
+    margin-bottom: 14px;
+    display: block;
+    margin-left: auto;          /* Junto con margin-right: auto centra el bloque */
+    margin-right: auto;
+}
+
+/* Nombre principal en el encabezado:
+   usa la fuente serif Lora para darle presencia y elegancia */
+header h1 {
+    font-family: 'Lora', serif;
+    color: var(--text-dark);
+    margin: 0 0 6px;            /* Sin margen arriba, pequeño margen abajo */
+    font-size: 34px;
+    letter-spacing: 0.5px;      /* Separación leve entre letras para mejor legibilidad */
+    font-weight: 700;           /* Negrita */
+}
+
+/* Título de la profesión:
+   en mayúsculas pequeñas con color azul para destacar sin competir con el nombre */
+.profesion {
+    font-size: 16px;
+    color: var(--accent-light);
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;  /* Convierte el texto a mayúsculas automáticamente */
+    margin: 0 0 12px;
+}
+
+/* Línea de contacto (email, teléfono, ubicación):
+   texto pequeño y de color suave por ser información secundaria */
+.contacto {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: 300;           /* Peso ligero para no saturar visualmente */
+    letter-spacing: 0.3px;
+}
+
+/* Separación entre secciones del CV (Perfil, Educación, Habilidades) */
+section {
+    margin-bottom: 28px;
+}
+
+/* Títulos de cada sección:
+   usan la fuente serif Lora y tienen una línea divisoria abajo */
+section h2 {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    color: var(--accent);       /* Azul oscuro para consistencia con el acento general */
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Párrafos dentro de las secciones:
+   tamaño cómodo y altura de línea generosa para facilitar la lectura */
+section p {
+    font-size: 15px;
+    line-height: 1.75;          /* Interlineado amplio mejora la legibilidad */
+    color: var(--text-mid);
+    font-weight: 300;
+}
+
+/* Listas (ul): reduce el sangrado por defecto del navegador */
+ul {
+    padding-left: 18px;
+    margin: 0;
+}
+
+/* Elementos de lista:
+   con buen interlineado y pequeño margen inferior entre items */
+ul li {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-mid);
+    font-weight: 300;
+    margin-bottom: 4px;
+}
+
+/* Texto en negrita dentro de listas (ej: nombre del colegio):
+   color más oscuro y peso mayor para destacarlo del resto */
+ul li strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
